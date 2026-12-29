@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nextlevel Properti Cikarang | Principal Selly Senjaya</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#060D1A',
+                            900: '#0B172A',
+                            800: '#132440',
+                            700: '#1E355B',
+                        },
+                        gold: {
+                            300: '#F3E5AB',
+                            400: '#DFBE6F',
+                            500: '#C5A059',
+                            600: '#A6823C',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-gold-500 selection:text-white">
+
+    <!-- Notifikasi Toast -->
+    <div id="toast-container" class="fixed top-24 right-5 z-[60] flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Navigasi Utama -->
+    <header id="navbar" class="fixed w-full top-0 z-40 transition-all duration-300 bg-navy-900/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Brand -->
+                <a href="#" class="flex items-center group py-1.5">
+                    <svg class="h-11 w-auto" viewBox="0 0 360 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NEXT LEVEL PROPERTI">
+                        <path d="M12 62V18H19.5L44 50.5V18H51.5V62H44.5L19.5 29V62H12Z" fill="#FFFFFF"/>
+                        <rect x="63" y="18" width="32" height="6.5" fill="#FFFFFF"/>
+                        <path d="M63 36.75H88L93.5 40L88 43.25H63V36.75Z" fill="#FFFFFF"/>
+                        <rect x="63" y="55.5" width="32" height="6.5" fill="#FFFFFF"/>
+                        <path d="M103 18H111.5L124 35.5L136.5 18H145L128.5 40L145.5 62H137L124 44.5L111 62H102.5L119.5 40L103 18Z" fill="#FFFFFF"/>
+                        <path d="M149 18H183V24.5H169.5V62H162V24.5H149V18Z" fill="#FFFFFF"/>
+                        <rect x="172" y="11" width="11" height="5" fill="#DFBE6F"/>
+                        <rect x="185" y="5" width="12" height="6" fill="#FFFFFF"/>
+                        <rect x="185" y="13" width="6" height="4.5" fill="#DFBE6F"/>
+                        <rect x="193" y="13" width="4.5" height="4.5" fill="#FFFFFF"/>
+                        <rect x="172" y="27" width="4" height="4" fill="#DFBE6F"/>
+                        <rect x="178" y="27" width="4" height="4" fill="#FFFFFF"/>
+                        <rect x="172" y="33" width="4" height="4" fill="#FFFFFF"/>
+                        <path d="M206 18H213.5V55.5H236V62H206V18Z" fill="#94A3B8"/>
+                        <path d="M243 18H273V24.5H250.5V36.75H270V43.25H250.5V55.5H273.5V62H243V18Z" fill="#94A3B8"/>
+                        <path d="M278 18H286L298.5 51.5L311 18H319L302 62H295L278 18Z" fill="#94A3B8"/>
+                        <path d="M325 18H354V24.5H332.5V36.75H351V43.25H332.5V55.5H354.5V62H325V18Z" fill="#94A3B8"/>
+                        <rect x="12" y="72" width="84" height="4.5" fill="#FFFFFF"/>
+                        <text x="180" y="77.5" text-anchor="middle" fill="#DFBE6F" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5" letter-spacing="6.5">PROPERTI</text>
+                        <rect x="268" y="72" width="86" height="4.5" fill="#94A3B8"/>
+                    </svg>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center space-x-7">
+                    <a href="#beranda" class="text-sm font-medium text-slate-200 hover:text-gold-400 transition-colors">Beranda</a>
+                    <a href="#principal" class="text-sm font-medium text-slate-200 hover:text-gold-400 transition-colors">Profil Principal</a>
+                    <a href="#katalog" class="text-sm font-medium text-slate-200 hover:text-gold-400 transition-colors">Katalog Properti</a>
+                    <a href="#layanan" class="text-sm font-medium text-slate-200 hover:text-gold-400 transition-colors">Layanan</a>
+                    <a href="#titip-properti" class="text-sm font-medium text-slate-200 hover:text-gold-400 transition-colors">Titip Jual/Sewa</a>
+                </nav>
+
+                <!-- Tombol CTA & Panel Admin Desktop -->
+                <div class="hidden md:flex items-center gap-2.5">
+                    <button type="button" onclick="openAdminPanel()" 
+                            class="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-all flex items-center gap-2">
+                        <i class="fas fa-sliders-h text-gold-400"></i>
+                        <span>Kelola Listing</span>
+                    </button>
+                    <a href="https://wa.me/62818783073?text=Halo%20Bu%20Selly%20Senjaya,%20saya%20ingin%20berkonsultasi%20mengenai%20properti%20di%20Cikarang." target="_blank" rel="noopener noreferrer" 
+                       class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-navy-950 font-semibold text-sm transition-all shadow-lg shadow-gold-500/20 flex items-center gap-2">
+                        <i class="fab fa-whatsapp text-base"></i>
+                        <span>Konsultasi VIP</span>
+                    </a>
+                </div>
+
+                <!-- Tombol Hamburger Mobile -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg text-slate-200 hover:text-gold-400 hover:bg-white/5 focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-t border-white/10 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#beranda" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-gold-400 hover:bg-white/5">Beranda</a>
+            <a href="#principal" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-gold-400 hover:bg-white/5">Profil Principal</a>
+            <a href="#katalog" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-gold-400 hover:bg-white/5">Katalog Properti</a>
+            <a href="#layanan" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-gold-400 hover:bg-white/5">Layanan</a>
+            <a href="#titip-properti" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-gold-400 hover:bg-white/5">Titip Jual/Sewa</a>
+            <div class="pt-3 border-t border-white/10 space-y-2">
+                <button type="button" onclick="openAdminPanel(); document.getElementById('mobile-menu').classList.add('hidden');"
+                        class="w-full py-3 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm flex items-center justify-center gap-2">
+                    <i class="fas fa-sliders-h text-gold-400"></i>
+                    <span>Panel Admin (Kelola Listing)</span>
+                </button>
+                <a href="https://wa.me/62818783073?text=Halo%20Bu%20Selly%20Senjaya,%20saya%20ingin%20berkonsultasi%20mengenai%20properti%20di%20Cikarang." target="_blank" rel="noopener noreferrer" 
+                   class="w-full py-3 rounded-lg bg-gradient-to-r from-gold-500 to-gold-600 text-navy-950 font-semibold text-sm flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp text-lg"></i>
+                    <span>Konsultasi via WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section id="beranda" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-navy-950 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.src='https://placehold.co/1920x1080/0B172A/C5A059?text=Nextlevel+Properti+Cikarang'"
+                 alt="Hunian dan Kawasan Bisnis Mewah Cikarang" 
+                 class="w-full h-full object-cover opacity-30 scale-105">
+            <div class="absolute inset-0 bg-gradient-to-b from-navy-950/90 via-navy-900/80 to-navy-950"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-semibold tracking-wider uppercase mb-6">
+                    <i class="fas fa-crown text-gold-400"></i>
+                    <span>Mitra Strategis Properti Koridor Timur Jakarta</span>
+                </div>
+                
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                    Membawa Investasi & Hunian Anda ke <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-gold-600">Level Berikutnya</span>
+                </h1>
+                
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
+                    Solusi terpercaya jual, beli, dan sewa aset properti premium di kawasan industri dan hunian elite Cikarang — mulai dari Lippo Cikarang, Jababeka, Kota Deltamas, hingga Meikarta bersama Principal <strong class="text-white font-semibold">Selly Senjaya</strong>.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                    <a href="https://wa.me/62818783073?text=Halo%20Bu%20Selly%20Senjaya,%20saya%20tertarik%20konsultasi%20properti%20di%20Cikarang." target="_blank" rel="noopener noreferrer" 
+                       class="px-7 py-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-navy-950 font-bold text-sm sm:text-base transition-all shadow-xl shadow-gold-500/25 flex items-center justify-center gap-3">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                        <span>Konsultasi Langsung dengan Selly</span>
+                    </a>
+                    <a href="#katalog" 
+                       class="px-7 py-4 rounded-xl bg-white/10 hover:bg-white/15 backdrop-blur-sm border border-white/20 text-white font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+                        <span>Jelajahi Katalog Properti</span>
+                        <i class="fas fa-arrow-down text-gold-400 text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bar Pencarian Properti Cepat -->
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-2xl border border-slate-100 max-w-5xl">
+                <form id="quick-search-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+                    <div>
+                        <label for="search-location" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                            <i class="fas fa-map-marker-alt text-gold-600 mr-1"></i> Kawasan Cikarang
+                        </label>
+                        <select id="search-location" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-navy-900 font-medium text-sm focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20">
+                            <option value="all">Semua Kawasan Elite</option>
+                            <option value="Lippo Cikarang">Lippo Cikarang</option>
+                            <option value="Jababeka">Kota Jababeka</option>
+                            <option value="Deltamas">Kota Deltamas</option>
+                            <option value="Meikarta">Meikarta & Sekitarnya</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="search-category" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                            <i class="fas fa-building text-gold-600 mr-1"></i> Tipe Properti
+                        </label>
+                        <select id="search-category" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-navy-900 font-medium text-sm focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20">
+                            <option value="all">Semua Kategori</option>
+                            <option value="Residensial">Residensial (Rumah/Apartemen)</option>
+                            <option value="Komersial">Komersial (Ruko/Kantor)</option>
+                            <option value="Industri">Kawasan Industri (Gudang/Pabrik)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="search-status" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                            <i class="fas fa-tag text-gold-600 mr-1"></i> Transaksi
+                        </label>
+                        <select id="search-status" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-navy-900 font-medium text-sm focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20">
+                            <option value="all">Dijual & Disewakan</option>
+                            <option value="Dijual">Dijual (Primary & Secondary)</option>
+                            <option value="Disewakan">Disewakan (Tahunan)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-navy-900/20">
+                            <i class="fas fa-search text-gold-400"></i>
+                            <span>Cari Properti</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Statistik Singkat -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 pt-8 border-t border-white/10 max-w-5xl">
+                <div>
+                    <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">12+ Tahun</p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Pengalaman Pasar Cikarang</p>
+                </div>
+                <div>
+                    <p class="font-serif text-2xl sm:text-3xl font-bold text-white">500+</p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Transaksi Properti Sukses</p>
+                </div>
+                <div>
+                    <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">4 Kawasan</p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Spesialisasi Utama Cikarang</p>
+                </div>
+                <div>
+                    <p class="font-serif text-2xl sm:text-3xl font-bold text-white">100%</p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Pendampingan Legalitas & KPR</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. PROFIL PRINCIPAL SELLY SENJAYA -->
+    <section id="principal" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 relative">
+                    <div id="principal-card-wrapper" class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-slate-100 aspect-[3/4] bg-gradient-to-br from-[#005596] via-[#0B4F8A] to-[#073763] select-none">
+                        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 533" preserveAspectRatio="none">
+                            <path d="M0,0 L340,0 C210,12 90,45 0,95 Z" fill="#64748B" opacity="0.85"/>
+                            <path d="M0,0 L315,0 C190,10 80,38 0,80 Z" fill="#FFFFFF"/>
+                            <path d="M0,475 C110,515 240,530 400,525 L400,533 L0,533 Z" fill="#FFFFFF"/>
+                        </svg>
+
+                        <div class="relative z-10 pt-5 px-6 flex justify-end">
+                            <svg class="h-10 w-auto" viewBox="0 0 360 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 62V18H19.5L44 50.5V18H51.5V62H44.5L19.5 29V62H12Z" fill="#FFFFFF"/>
+                                <rect x="63" y="18" width="32" height="6.5" fill="#FFFFFF"/>
+                                <path d="M63 36.75H88L93.5 40L88 43.25H63V36.75Z" fill="#FFFFFF"/>
+                                <rect x="63" y="55.5" width="32" height="6.5" fill="#FFFFFF"/>
+                                <path d="M103 18H111.5L124 35.5L136.5 18H145L128.5 40L145.5 62H137L124 44.5L111 62H102.5L119.5 40L103 18Z" fill="#FFFFFF"/>
+                                <path d="M149 18H183V24.5H169.5V62H162V24.5H149V18Z" fill="#FFFFFF"/>
+                                <rect x="172" y="11" width="11" height="5" fill="#FFFFFF"/>
+                                <rect x="185" y="5" width="12" height="6" fill="#FFFFFF"/>
+                                <rect x="185" y="13" width="6" height="4.5" fill="#FFFFFF"/>
+                                <rect x="193" y="13" width="4.5" height="4.5" fill="#FFFFFF"/>
+                                <path d="M206 18H213.5V55.5H236V62H206V18Z" fill="#FFFFFF"/>
+                                <path d="M243 18H273V24.5H250.5V36.75H270V43.25H250.5V55.5H273.5V62H243V18Z" fill="#FFFFFF"/>
+                                <path d="M278 18H286L298.5 51.5L311 18H319L302 62H295L278 18Z" fill="#FFFFFF"/>
+                                <path d="M325 18H354V24.5H332.5V36.75H351V43.25H332.5V55.5H354.5V62H325V18Z" fill="#FFFFFF"/>
+                                <rect x="12" y="72" width="84" height="4.5" fill="#FFFFFF"/>
+                                <text x="180" y="77.5" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5" letter-spacing="6.5">PROPERTI</text>
+                                <rect x="268" y="72" width="86" height="4.5" fill="#FFFFFF"/>
+                            </svg>
+                        </div>
+
+                        <div class="relative z-10 px-6 pt-2 text-white">
+                            <h3 class="font-sans text-2xl sm:text-3xl font-bold tracking-tight leading-tight">Selly Senjaya</h3>
+                            <div class="h-1 w-3/4 bg-white rounded-full my-2"></div>
+                            <p class="text-lg font-medium text-white/95 leading-snug">Principal</p>
+                            <p class="text-sm sm:text-base font-semibold tracking-wider text-white/90 mt-0.5">ID : 016-01-0001</p>
+                        </div>
+
+                        <div class="relative z-10 px-6 pt-4 flex items-end justify-between h-[calc(100%-175px)]">
+                            <div class="pb-7 max-w-[46%] text-white space-y-4">
+                                <div class="text-[11px] sm:text-xs font-semibold tracking-wide leading-relaxed uppercase text-white/95">
+                                    <p>JUAL | BELI | SEWA</p>
+                                    <p>NASIONAL &amp; INTERNASIONAL</p>
+                                    <p>PROPERTI</p>
+                                </div>
+                                <div class="flex items-center gap-2 pt-1">
+                                    <div class="w-8 h-8 rounded-lg bg-white text-[#005596] flex items-center justify-center font-extrabold text-lg shadow">N</div>
+                                    <span class="text-[10px] leading-tight text-white/90 font-medium">Next Level<br>Properti Cikarang</span>
+                                </div>
+                            </div>
+
+                            <div class="w-[56%] h-full flex items-end justify-end relative">
+                                <img id="principal-photo-img"
+                                     src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=700&q=85" 
+                                     onerror="this.src='https://placehold.co/500x650/073763/FFFFFF?text=Selly+Senjaya'"
+                                     alt="Selly Senjaya - Principal Next Level Properti Cikarang" 
+                                     class="w-full h-[96%] object-cover object-top rounded-t-2xl shadow-2xl border-t-2 border-x-2 border-white/25">
+                            </div>
+                        </div>
+
+                        <label for="upload-principal-photo" title="Unggah foto asli Selly Senjaya (otomatis tersimpan)"
+                               class="absolute bottom-3 right-3 z-20 cursor-pointer px-3 py-1.5 rounded-full bg-navy-950/80 hover:bg-navy-950 text-white text-[11px] font-medium backdrop-blur-md border border-white/20 flex items-center gap-1.5 shadow-lg transition-all">
+                            <i class="fas fa-camera text-gold-400"></i>
+                            <span>Ganti Foto</span>
+                        </label>
+                        <input type="file" id="upload-principal-photo" accept="image/*" class="hidden">
+                    </div>
+                    <div class="hidden sm:block absolute -bottom-5 -right-5 w-32 h-32 rounded-2xl border-2 border-gold-500/40 -z-10"></div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <span class="text-gold-600 font-bold text-xs uppercase tracking-[0.2em]">Tentang Principal Kami</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2 mb-6 leading-tight">
+                        Dedikasi, Integritas, dan Penguasaan Mendalam Pasar Properti Cikarang
+                    </h2>
+                    
+                    <p class="text-slate-600 leading-relaxed mb-5">
+                        Sebagai <strong>Principal Nextlevel Properti Cikarang</strong>, <strong>Selly Senjaya</strong> telah mendedikasikan kariernya untuk menjembatani kebutuhan hunian keluarga, ekspansi bisnis komersial, hingga investasi aset industri bagi klien lokal maupun ekspatriat multinasional di koridor timur Jakarta.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed mb-8">
+                        Dengan jaringan kuat bersama pengembang terkemuka, perbankan nasional, serta notaris/PPAT tepercaya, Selly memastikan setiap transaksi berjalan transparan, aman secara hukum, dan memberikan nilai imbal hasil (ROI) terbaik bagi Anda.
+                    </p>
+
+                    <h3 class="font-bold text-navy-900 text-sm uppercase tracking-wider mb-4">Penguasaan Kawasan Strategis:</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-gold-500/50 transition-colors">
+                            <div class="flex items-center gap-3 mb-1.5">
+                                <span class="w-8 h-8 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center text-sm"><i class="fas fa-city"></i></span>
+                                <h4 class="font-bold text-navy-900">Lippo Cikarang</h4>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">Cluster hunian asri berstandar internasional, ruko komersial, dan area favorit ekspatriat Jepang & Korea.</p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-gold-500/50 transition-colors">
+                            <div class="flex items-center gap-3 mb-1.5">
+                                <span class="w-8 h-8 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center text-sm"><i class="fas fa-industry"></i></span>
+                                <h4 class="font-bold text-navy-900">Kota Jababeka</h4>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">Pusat ekosistem industri terpadu, pergudangan modern, serta residensial strategis dekat akses tol.</p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-gold-500/50 transition-colors">
+                            <div class="flex items-center gap-3 mb-1.5">
+                                <span class="w-8 h-8 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center text-sm"><i class="fas fa-landmark"></i></span>
+                                <h4 class="font-bold text-navy-900">Kota Deltamas</h4>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">Kawasan pusat pemerintahan Kabupaten Bekasi, GIIC Industrial Estate, dan hunian modern terpadu.</p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-gold-500/50 transition-colors">
+                            <div class="flex items-center gap-3 mb-1.5">
+                                <span class="w-8 h-8 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center text-sm"><i class="fas fa-building"></i></span>
+                                <h4 class="font-bold text-navy-900">Meikarta & CBD</h4>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">Apartemen modern siap huni dan ruang komersial berpotensi tinggi untuk sewa korporasi maupun investasi.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="https://wa.me/62818783073?text=Halo%20Bu%20Selly%20Senjaya,%20saya%20ingin%20berdiskusi%20peluang%20investasi%20properti%20di%20Cikarang." target="_blank" rel="noopener noreferrer" 
+                           class="px-6 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition-all flex items-center gap-2.5 shadow-lg shadow-navy-900/15">
+                            <i class="fab fa-whatsapp text-gold-400 text-lg"></i>
+                            <span>Jadwalkan Konsultasi Private</span>
+                        </a>
+                        <div class="text-xs text-slate-500">
+                            <span class="block font-semibold text-navy-900">Tersedia untuk Pertemuan Langsung</span>
+                            <span>Ruko Roxy Blok A No. 1, Lippo Cikarang</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. KATALOG PROPERTI UNGGULAN -->
+    <section id="katalog" class="py-20 lg:py-28 bg-slate-50 border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                <div>
+                    <span class="text-gold-600 font-bold text-xs uppercase tracking-[0.2em]">Portofolio Pilihan</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">
+                        Katalog Properti Unggulan Cikarang
+                    </h2>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2" id="category-filters">
+                    <button type="button" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-navy-900 text-white shadow-md">
+                        Semua Properti
+                    </button>
+                    <button type="button" data-filter="Residensial" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+                        Residensial
+                    </button>
+                    <button type="button" data-filter="Komersial" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+                        Komersial / Ruko
+                    </button>
+                    <button type="button" data-filter="Industri" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+                        Industri / Gudang
+                    </button>
+                    <button type="button" onclick="openAdminPanel()" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-gold-500 hover:bg-gold-400 text-navy-950 shadow-sm flex items-center gap-1.5">
+                        <i class="fas fa-plus"></i>
+                        <span>Tambah / Edit</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="filter-status-bar" class="hidden mb-6 p-3.5 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-between">
+                <p id="filter-status-text" class="text-sm text-navy-900 font-medium"></p>
+                <button type="button" id="reset-filter-btn" class="text-xs font-bold text-gold-600 hover:text-navy-900 uppercase tracking-wider">
+                    Reset Filter <i class="fas fa-times ml-1"></i>
+                </button>
+            </div>
+
+            <div id="property-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+
+            <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+                <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-navy-900 mb-2">Properti Tidak Ditemukan</h3>
+                <p class="text-slate-500 text-sm max-w-md mx-auto mb-6">Kami memiliki ratusan listing off-market lainnya yang belum ditampilkan. Silakan hubungi Selly Senjaya untuk kriteria spesifik Anda.</p>
+                <button type="button" onclick="resetAllFilters()" class="px-6 py-2.5 rounded-xl bg-navy-900 text-white text-sm font-semibold hover:bg-navy-800 transition-colors">
+                    Tampilkan Semua Properti
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. KEUNGGULAN LAYANAN -->
+    <section id="layanan" class="py-20 lg:py-28 bg-navy-950 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-gold-400 font-bold text-xs uppercase tracking-[0.2em]">Layanan Terpadu</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">
+                    Mengapa Memilih Nextlevel Properti Cikarang?
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Kami memberikan pendampingan menyeluruh dari tahap pencarian aset hingga serah terima kunci dan legalitas resmi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-7 rounded-2xl bg-navy-900/80 border border-white/10 hover:border-gold-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl mb-6 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-3">Jual & Beli Properti</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Pemasaran agresif dan kurasi pembeli/investor berkualitas untuk rumah, ruko, tanah kavling, maupun pabrik di Cikarang.
+                    </p>
+                </div>
+
+                <div class="p-7 rounded-2xl bg-navy-900/80 border border-white/10 hover:border-gold-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl mb-6 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-3">Manajemen Sewa</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Menghubungkan properti Anda dengan penyewa korporasi dan ekspatriat jangka panjang dengan kontrak sewa yang aman.
+                    </p>
+                </div>
+
+                <div class="p-7 rounded-2xl bg-navy-900/80 border border-white/10 hover:border-gold-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl mb-6 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-3">Konsultasi KPR & KPG</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Bantuan pengajuan pembiayaan KPR/KPA/KPG dengan suku bunga kompetitif melalui bank rekanan terkemuka hingga akad.
+                    </p>
+                </div>
+
+                <div class="p-7 rounded-2xl bg-navy-900/80 border border-white/10 hover:border-gold-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl mb-6 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-3">Cek Legalitas & Notaris</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Verifikasi keabsahan sertifikat (SHM/HGB), IMB/PBG, pajak BPHTB/PPh, dan koordinasi penuh dengan PPAT resmi.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FORMULIR TITIP JUAL / SEWA -->
+    <section id="titip-properti" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <div class="lg:col-span-5 flex flex-col justify-between">
+                    <div>
+                        <span class="text-gold-600 font-bold text-xs uppercase tracking-[0.2em]">Hubungi Kami</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2 mb-4">
+                            Titipkan Properti atau Jadwalkan Kunjungan
+                        </h2>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
+                            Ingin properti Anda cepat terjual atau tersewa dengan harga optimal? Daftarkan aset Anda bersama jaringan pemasaran eksklusif <strong>Nextlevel Properti Cikarang</strong>.
+                        </p>
+
+                        <div class="space-y-5 mb-8">
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy-900 text-sm">Kantor Pemasaran Utama</h4>
+                                    <p class="text-slate-600 text-sm mt-1">Ruko Roxy Blok A No. 1, Jl. MH Thamrin Lippo Cikarang, Bekasi 17530</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fab fa-whatsapp text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy-900 text-sm">WhatsApp & Telepon Principal (Selly Senjaya)</h4>
+                                    <div class="text-slate-600 text-sm mt-1 space-y-1">
+                                        <p>
+                                            <a href="https://wa.me/62818783073?text=Halo%20Bu%20Selly%20Senjaya,%20saya%20ingin%20bertanya%20mengenai%20properti%20di%20Cikarang." target="_blank" rel="noopener noreferrer" class="hover:text-gold-600 font-medium transition-colors">
+                                                0818-7830-73 (WhatsApp 1)
+                                            </a>
+                                        </p>
+                                        <p>
+                                            <a href="https://wa.me/6281290089788?text=Halo%20Bu%20Selly%20Senjaya,%20saya%20ingin%20bertanya%20mengenai%20properti%20di%20Cikarang." target="_blank" rel="noopener noreferrer" class="hover:text-gold-600 font-medium transition-colors">
+                                                0812-9008-9788 (WhatsApp 2)
+                                            </a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy-900 text-sm">Jam Operasional</h4>
+                                    <p class="text-slate-600 text-sm mt-1">Senin – Sabtu: 08.30 – 17.30 WIB<br><span class="text-xs text-slate-500">(Minggu dengan perjanjian survei lokasi)</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center text-xl shrink-0">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-navy-900 text-sm">Kerahasiaan Data Terjamin</h5>
+                            <p class="text-xs text-slate-600 mt-0.5">Informasi pemilik dan dokumen properti Anda ditangani langsung secara profesional oleh Principal.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <div class="bg-slate-50 rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-xl shadow-slate-200/40">
+                        <h3 class="font-serif text-2xl font-bold text-navy-900 mb-2">Formulir Titip Jual / Sewa Properti</h3>
+                        <p class="text-slate-500 text-sm mb-6">Lengkapi data properti Anda di bawah ini untuk langsung terhubung ke WhatsApp Selly Senjaya.</p>
+
+                        <form id="consign-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="owner-name" class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-2">Nama Pemilik *</label>
+                                    <input type="text" id="owner-name" required placeholder="Contoh: Bpk. Hendra Wijaya" 
+                                           class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20">
+                                </div>
+                                <div>
+                                    <label for="owner-phone" class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-2">Nomor WhatsApp *</label>
+                                    <input type="tel" id="owner-phone" required placeholder="Contoh: 0812xxxxxxxx" 
+                                           class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                                <div>
+                                    <label for="prop-action" class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-2">Tujuan *</label>
+                                    <select id="prop-action" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-gold-500">
+                                        <option value="Titip Jual">Titip Jual</option>
+                                        <option value="Titip Sewa">Titip Sewa</option>
+                                        <option value="Jual / Sewa">Jual atau Sewa</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="prop-type" class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-2">Tipe Properti *</label>
+                                    <select id="prop-type" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-gold-500">
+                                        <option value="Rumah / Cluster">Rumah / Cluster</option>
+                                        <option value="Apartemen">Apartemen</option>
+                                        <option value="Ruko / Komersial">Ruko / Komersial</option>
+                                        <option value="Gudang / Pabrik">Gudang / Pabrik</option>
+                                        <option value="Tanah Kavling">Tanah Kavling</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="prop-area" class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-2">Kawasan *</label>
+                                    <select id="prop-area" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-gold-500">
+                                        <option value="Lippo Cikarang">Lippo Cikarang</option>
+                                        <option value="Kota Jababeka">Kota Jababeka</option>
+                                        <option value="Kota Deltamas">Kota Deltamas</option>
+                                        <option value="Meikarta">Meikarta</option>
+                                        <option value="Cikarang Lainnya">Cikarang Lainnya</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="prop-price" class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-2">Estimasi Harga Penawaran</label>
+                                    <input type="text" id="prop-price" placeholder="Contoh: Rp 1,8 Miliar atau Rp 85 Juta/thn" 
+                                           class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-gold-500">
+                                </div>
+                                <div>
+                                    <label for="prop-cert" class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-2">Status Sertifikat</label>
+                                    <select id="prop-cert" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-gold-500">
+                                        <option value="SHM (Sertifikat Hak Milik)">SHM (Sertifikat Hak Milik)</option>
+                                        <option value="HGB (Hak Guna Bangunan)">HGB (Hak Guna Bangunan)</option>
+                                        <option value="PPJB">PPJB</option>
+                                        <option value="Lainnya">Lainnya</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="prop-notes" class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-2">Spesifikasi Singkat & Alamat Cluster/Blok</label>
+                                <textarea id="prop-notes" rows="3" placeholder="Contoh: Cluster Elysium, LT 120m2 / LB 95m2, 3 KT, 2 KM, kondisi semi-furnished siap huni..." 
+                                          class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-gold-500"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-navy-900 to-navy-800 hover:from-navy-800 hover:to-navy-700 text-white font-bold text-sm sm:text-base transition-all shadow-lg flex items-center justify-center gap-3">
+                                <i class="fab fa-whatsapp text-gold-400 text-xl"></i>
+                                <span>Kirim Data ke Principal Selly Senjaya</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy-950 text-slate-400 border-t border-white/10 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+                <div>
+                    <div class="mb-4">
+                        <svg class="h-10 w-auto" viewBox="0 0 360 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NEXT LEVEL PROPERTI">
+                            <path d="M12 62V18H19.5L44 50.5V18H51.5V62H44.5L19.5 29V62H12Z" fill="#FFFFFF"/>
+                            <rect x="63" y="18" width="32" height="6.5" fill="#FFFFFF"/>
+                            <path d="M63 36.75H88L93.5 40L88 43.25H63V36.75Z" fill="#FFFFFF"/>
+                            <rect x="63" y="55.5" width="32" height="6.5" fill="#FFFFFF"/>
+                            <path d="M103 18H111.5L124 35.5L136.5 18H145L128.5 40L145.5 62H137L124 44.5L111 62H102.5L119.5 40L103 18Z" fill="#FFFFFF"/>
+                            <path d="M149 18H183V24.5H169.5V62H162V24.5H149V18Z" fill="#FFFFFF"/>
+                            <rect x="172" y="11" width="11" height="5" fill="#DFBE6F"/>
+                            <rect x="185" y="5" width="12" height="6" fill="#FFFFFF"/>
+                            <rect x="185" y="13" width="6" height="4.5" fill="#DFBE6F"/>
+                            <rect x="193" y="13" width="4.5" height="4.5" fill="#FFFFFF"/>
+                            <path d="M206 18H213.5V55.5H236V62H206V18Z" fill="#94A3B8"/>
+                            <path d="M243 18H273V24.5H250.5V36.75H270V43.25H250.5V55.5H273.5V62H243V18Z" fill="#94A3B8"/>
+                            <path d="M278 18H286L298.5 51.5L311 18H319L302 62H295L278 18Z" fill="#94A3B8"/>
+                            <path d="M325 18H354V24.5H332.5V36.75H351V43.25H332.5V55.5H354.5V62H325V18Z" fill="#94A3B8"/>
+                            <rect x="12" y="72" width="84" height="4.5" fill="#FFFFFF"/>
+                            <text x="180" y="77.5" text-anchor="middle" fill="#DFBE6F" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5" letter-spacing="6.5">PROPERTI</text>
+                            <rect x="268" y="72" width="86" height="4.5" fill="#94A3B8"/>
+                        </svg>
+                    </div>
+                    <p class="text-sm leading-relaxed text-slate-400 max-w-sm">
+                        Agensi properti profesional di Cikarang di bawah kepemimpinan Principal <strong>Selly Senjaya</strong>. Melayani transaksi residensial, komersial, dan kawasan industri dengan standar integritas tertinggi.
+                    </p>
+                    <p class="text-xs text-slate-400 mt-3">
+                        <i class="fas fa-map-marker-alt text-gold-400 mr-1.5"></i>Ruko Roxy Blok A No. 1, Jl. MH Thamrin Lippo Cikarang, Bekasi 17530
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Kawasan Layanan</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#katalog" onclick="quickFilterArea('Lippo Cikarang')" class="hover:text-gold-400 transition-colors">Properti Lippo Cikarang</a></li>
+                        <li><a href="#katalog" onclick="quickFilterArea('Jababeka')" class="hover:text-gold-400 transition-colors">Properti & Gudang Jababeka</a></li>
+                        <li><a href="#katalog" onclick="quickFilterArea('Deltamas')" class="hover:text-gold-400 transition-colors">Properti Kota Deltamas & GIIC</a></li>
+                        <li><a href="#katalog" onclick="quickFilterArea('Meikarta')" class="hover:text-gold-400 transition-colors">Apartemen & Komersial Meikarta</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Navigasi Cepat</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#principal" class="hover:text-gold-400 transition-colors">Profil Selly Senjaya</a></li>
+                        <li><a href="#katalog" class="hover:text-gold-400 transition-colors">Katalog Properti Unggulan</a></li>
+                        <li><a href="#layanan" class="hover:text-gold-400 transition-colors">Layanan KPR & Legalitas</a></li>
+                        <li><a href="#titip-properti" class="hover:text-gold-400 transition-colors">Titip Jual / Sewa Properti</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 Nextlevel Properti Cikarang — Principal Selly Senjaya. Hak Cipta Dilindungi.</p>
+                <p>Profesional • Transparan • Terpercaya</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOMBOL WHATSAPP MELAYANG -->
+    <a href="https://wa.me/62818783073?text=Halo%20Bu%20Selly%20Senjaya,%20saya%20melihat%20website%20Nextlevel%20Properti%20Cikarang%20dan%20ingin%20bertanya." 
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Chat WhatsApp dengan Selly Senjaya"
+       class="fixed bottom-6 right-6 z-40 group flex items-center gap-3 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3.5 rounded-full shadow-2xl shadow-emerald-900/40 transition-all hover:scale-105">
+        <i class="fab fa-whatsapp text-2xl"></i>
+        <span class="hidden sm:inline-block font-semibold text-sm pr-1">Chat Selly Senjaya</span>
+    </a>
+
+    <!-- MODAL DETAIL PROPERTI -->
+    <div id="property-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div id="modal-backdrop" class="fixed inset-0 bg-navy-950/80 backdrop-blur-sm transition-opacity"></div>
+        <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
+            <div class="relative w-full max-w-3xl rounded-3xl bg-white shadow-2xl overflow-hidden transform transition-all border border-slate-200">
+                <button type="button" id="close-modal-btn" aria-label="Tutup Detail"
+                        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-navy-950/70 hover:bg-navy-950 text-white flex items-center justify-center transition-colors">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div id="modal-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PANEL ADMIN (KELOLA LISTING & BACKUP DATA) -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div id="admin-backdrop" class="fixed inset-0 bg-navy-950/85 backdrop-blur-sm"></div>
+        <div class="flex min-h-full items-start justify-center p-4 sm:p-6">
+            <div class="relative w-full max-w-5xl rounded-3xl bg-white shadow-2xl overflow-hidden border border-slate-200 my-6">
+                <!-- Header Panel Admin -->
+                <div class="bg-navy-900 px-6 py-5 flex flex-wrap items-center justify-between gap-4 border-b border-white/10">
+                    <div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white flex items-center gap-2.5">
+                            <i class="fas fa-sliders-h text-gold-400"></i>
+                            <span>Panel Admin — Kelola Katalog Properti</span>
+                        </h3>
+                        <p class="text-xs text-slate-300 mt-1">Semua perubahan tersimpan otomatis di browser Anda (localStorage).</p>
+                    </div>
+                    <button type="button" onclick="closeAdminPanel()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- Toolbar Backup / Export / Import -->
+                <div class="bg-slate-50 px-6 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="exportDataJSON()" class="px-3.5 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold flex items-center gap-1.5">
+                            <i class="fas fa-download text-gold-400"></i> Export Backup JSON
+                        </button>
+                        <label class="cursor-pointer px-3.5 py-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-navy-900 text-xs font-semibold flex items-center gap-1.5">
+                            <i class="fas fa-upload text-gold-600"></i> Import JSON
+                            <input type="file" id="import-json-input" accept=".json" class="hidden">
+                        </label>
+                        <button type="button" onclick="resetDefaultData()" class="px-3.5 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-1.5">
+                            <i class="fas fa-undo"></i> Reset Data Bawaan
+                        </button>
+                    </div>
+                    <span id="admin-count-badge" class="text-xs font-bold text-navy-900 bg-gold-500/20 px-3 py-1 rounded-full">0 Listing</span>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-8 max-h-[75vh] overflow-y-auto">
+                    <!-- Form Tambah / Edit Properti -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                            <h4 id="admin-form-title" class="font-bold text-navy-900 text-sm uppercase tracking-wider mb-4">Tambah Properti Baru</h4>
+                            <form id="admin-property-form" class="space-y-3.5">
+                                <input type="hidden" id="edit-prop-id" value="">
+
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Judul Properti *</label>
+                                    <input type="text" id="edit-title" required placeholder="Contoh: Rumah Mewah Cluster Elysium" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm focus:outline-none focus:border-gold-500">
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Kawasan *</label>
+                                        <select id="edit-area" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm">
+                                            <option value="Lippo Cikarang">Lippo Cikarang</option>
+                                            <option value="Jababeka">Jababeka</option>
+                                            <option value="Deltamas">Deltamas</option>
+                                            <option value="Meikarta">Meikarta</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Kategori *</label>
+                                        <select id="edit-category" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm">
+                                            <option value="Residensial">Residensial</option>
+                                            <option value="Komersial">Komersial</option>
+                                            <option value="Industri">Industri</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Status *</label>
+                                        <select id="edit-status" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm">
+                                            <option value="Dijual">Dijual</option>
+                                            <option value="Disewakan">Disewakan</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Harga *</label>
+                                        <input type="text" id="edit-price" required placeholder="Rp 2.850.000.000" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Catatan Harga</label>
+                                    <input type="text" id="edit-price-note" placeholder="Contoh: Nego Langsung Pemilik" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm">
+                                </div>
+
+                                <div class="grid grid-cols-4 gap-2">
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase text-slate-600 mb-1">LT</label>
+                                        <input type="text" id="edit-lt" placeholder="180 m²" class="w-full px-2.5 py-2 rounded-lg bg-white border border-slate-300 text-xs">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase text-slate-600 mb-1">LB</label>
+                                        <input type="text" id="edit-lb" placeholder="165 m²" class="w-full px-2.5 py-2 rounded-lg bg-white border border-slate-300 text-xs">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase text-slate-600 mb-1">KT</label>
+                                        <input type="text" id="edit-kt" placeholder="4+1" class="w-full px-2.5 py-2 rounded-lg bg-white border border-slate-300 text-xs">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase text-slate-600 mb-1">KM</label>
+                                        <input type="text" id="edit-km" placeholder="3+1" class="w-full px-2.5 py-2 rounded-lg bg-white border border-slate-300 text-xs">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Sertifikat</label>
+                                        <input type="text" id="edit-certificate" placeholder="SHM / HGB / PPJB" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Listrik</label>
+                                        <input type="text" id="edit-electricity" placeholder="4.400 Watt" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Foto (URL atau Upload File)</label>
+                                    <input type="text" id="edit-image" placeholder="https://..." class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs mb-1.5">
+                                    <input type="file" id="edit-image-file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-navy-900 file:text-white hover:file:bg-navy-800">
+                                </div>
+
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Deskripsi</label>
+                                    <textarea id="edit-description" rows="2" placeholder="Deskripsi singkat properti..." class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm"></textarea>
+                                </div>
+
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Keunggulan (pisahkan dengan koma)</label>
+                                    <input type="text" id="edit-highlights" placeholder="Semi-Furnished, Carport 2 Mobil, Bebas Banjir" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm">
+                                </div>
+
+                                <div class="flex gap-2 pt-2">
+                                    <button type="submit" id="admin-submit-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm transition-colors">
+                                        Simpan Listing
+                                    </button>
+                                    <button type="button" onclick="resetAdminForm()" class="py-2.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-sm">
+                                        Batal
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Daftar Properti yang Bisa Diedit / Dihapus -->
+                    <div class="lg:col-span-7">
+                        <h4 class="font-bold text-navy-900 text-sm uppercase tracking-wider mb-4">Daftar Properti Aktif</h4>
+                        <div id="admin-property-list" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT INTERAKTIF + SISTEM LOCALSTORAGE -->
+    <script>
+        const STORAGE_KEY_PROPS = 'nextlevel_properties_v1';
+        const STORAGE_KEY_PHOTO = 'nextlevel_principal_photo_v1';
+
+        const defaultProperties = [
+            {
+                id: 1,
+                title: "Rumah Mewah Modern Tropical - Cluster Elysium",
+                area: "Lippo Cikarang",
+                category: "Residensial",
+                status: "Dijual",
+                price: "Rp 2.850.000.000",
+                priceNote: "Nego Langsung Pemilik",
+                lt: "180 m²",
+                lb: "165 m²",
+                kt: "4 + 1",
+                km: "3 + 1",
+                certificate: "SHM (Sertifikat Hak Milik)",
+                electricity: "4.400 Watt",
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+                description: "Hunian eksklusif 2 lantai di jantung Lippo Cikarang dengan lingkungan hijau, keamanan 24 jam one-gate system, serta akses selangkah menuju Citywalk Lippo Cikarang, Siloam Hospitals, dan sekolah internasional.",
+                highlights: ["Semi-Furnished Premium", "Carport 2 Mobil", "Bebas Banjir & Dekat Akses Tol Cibatu", "Lingkungan Ekspatriat"]
+            },
+            {
+                id: 2,
+                title: "Gudang Industri Modern Siap Pakai - Jababeka Tahap 2",
+                area: "Jababeka",
+                category: "Industri",
+                status: "Dijual",
+                price: "Rp 11.500.000.000",
+                priceNote: "Atau Sewa Rp 750 Juta / Tahun",
+                lt: "1.500 m²",
+                lb: "1.100 m²",
+                kt: "2 Ruang Kantor",
+                km: "3",
+                certificate: "HGB Murni",
+                electricity: "66.000 VA (3 Phase)",
+                image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80",
+                description: "Gudang standar industri multinasional di kawasan Kota Jababeka. Memiliki akses kontainer 40 feet, tinggi ceiling 9 meter, lantai epoxy heavy-duty, dan area kantor 2 lantai yang representatif.",
+                highlights: ["Akses Kontainer 40 Feet", "Izin Industri Lengkap", "10 Menit ke Pintu Tol Cikarang Barat", "Keamanan Kawasan 24 Jam"]
+            },
+            {
+                id: 3,
+                title: "Ruko Komersial 3 Lantai Boulevard Utama Deltamas",
+                area: "Deltamas",
+                category: "Komersial",
+                status: "Dijual",
+                price: "Rp 3.400.000.000",
+                priceNote: "Lokasi Sangat Strategis",
+                lt: "90 m²",
+                lb: "240 m²",
+                kt: "3 Ruang Usaha",
+                km: "3",
+                certificate: "HGB (Bisa Tingkatkan SHM)",
+                electricity: "5.500 Watt",
+                image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80",
+                description: "Ruko komersial menghadap jalan utama boulevard Kota Deltamas, dekat dengan AEON Mall Deltamas, pusat pemerintahan Kabupaten Bekasi, dan kawasan industri GIIC. Sangat ideal untuk kantor cabang bank, klinik, maupun restoran.",
+                highlights: ["Parkir Luas Boulevard", "High Traffic Area", "Dekat AEON Mall & Tol Deltamas", "Potensi Sewa Tinggi"]
+            },
+            {
+                id: 4,
+                title: "Apartemen Meikarta District 1 - 2BR Full Furnished",
+                area: "Meikarta",
+                category: "Residensial",
+                status: "Disewakan",
+                price: "Rp 48.000.000 / Tahun",
+                priceNote: "Minimal Sewa 1 Tahun",
+                lt: "-",
+                lb: "52 m²",
+                kt: "2",
+                km: "1",
+                certificate: "PPJB Siap AJB",
+                electricity: "2.200 Watt",
+                image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
+                description: "Unit apartemen modern siap huni dengan interior elegan full furnished (AC, Water Heater, Kitchen Set, Smart TV, Sofa, dan Springbed). Cocok untuk profesional maupun ekspatriat yang bekerja di sekitar Cikarang.",
+                highlights: ["Full Furnished Elegan", "Pemandangan Central Park", "Akses Kartu Privasi", "Dekat Pusat Kuliner District 1"]
+            },
+            {
+                id: 5,
+                title: "Rumah Siap Huni Cluster D'Cataluna - Kota Deltamas",
+                area: "Deltamas",
+                category: "Residensial",
+                status: "Dijual",
+                price: "Rp 1.450.000.000",
+                priceNote: "Bisa KPR Bank Rekanan",
+                lt: "112 m²",
+                lb: "88 m²",
+                kt: "3",
+                km: "2",
+                certificate: "SHM",
+                electricity: "2.200 Watt",
+                image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80",
+                description: "Hunian keluarga modern dengan tata ruang efisien di Kota Deltamas. Dilengkapi fasilitas club house, taman bermain anak, dan jaringan utilitas bawah tanah yang rapi.",
+                highlights: ["Fasilitas Club House & Kolam Renang", "Utilitas Bawah Tanah", "5 Menit ke Tol Jakarta-Cikampek", "Siap Huni Terawat"]
+            },
+            {
+                id: 6,
+                title: "Ruko Thamrin Lippo Cikarang - Cocok Kantor & Kuliner",
+                area: "Lippo Cikarang",
+                category: "Komersial",
+                status: "Disewakan",
+                price: "Rp 115.000.000 / Tahun",
+                priceNote: "Siap Pakai & Terawat",
+                lt: "75 m²",
+                lb: "150 m²",
+                kt: "2 Ruang Kantor",
+                km: "2",
+                certificate: "HGB",
+                electricity: "4.400 Watt",
+                image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80",
+                description: "Ruko 2 lantai di koridor bisnis Thamrin Lippo Cikarang yang selalu ramai dikunjungi ekspatriat dan karyawan kawasan industri. Kondisi bersih, sudah dilengkapi partisi kantor dan AC.",
+                highlights: ["Pusat Bisnis Lippo Cikarang", "Sudah Ada Partisi Kantor", "Akses Mudah Transportasi", "Lingkungan Komersial Aktif"]
+            }
+        ];
+
+        function loadProperties() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY_PROPS);
+                return saved ? JSON.parse(saved) : [...defaultProperties];
+            } catch (e) {
+                return [...defaultProperties];
+            }
+        }
+
+        function saveProperties() {
+            localStorage.setItem(STORAGE_KEY_PROPS, JSON.stringify(properties));
+        }
+
+        let properties = loadProperties();
+        let currentFilters = { category: 'all', area: 'all', status: 'all' };
+
+        const propertyGrid = document.getElementById('property-grid');
+        const emptyState = document.getElementById('empty-state');
+        const filterStatusBar = document.getElementById('filter-status-bar');
+        const filterStatusText = document.getElementById('filter-status-text');
+        const propertyModal = document.getElementById('property-modal');
+        const modalContent = document.getElementById('modal-content');
+        const adminModal = document.getElementById('admin-modal');
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto bg-navy-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-gold-500/40 flex items-center gap-3 text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `<i class="fas fa-check-circle text-gold-400 text-base"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function renderProperties() {
+            const filtered = properties.filter(item => {
+                const matchCategory = currentFilters.category === 'all' || item.category === currentFilters.category;
+                const matchArea = currentFilters.area === 'all' || item.area === currentFilters.area;
+                const matchStatus = currentFilters.status === 'all' || item.status === currentFilters.status;
+                return matchCategory && matchArea && matchStatus;
+            });
+
+            const isFiltered = currentFilters.category !== 'all' || currentFilters.area !== 'all' || currentFilters.status !== 'all';
+            if (isFiltered) {
+                filterStatusBar.classList.remove('hidden');
+                const parts = [];
+                if (currentFilters.area !== 'all') parts.push(`Kawasan: ${currentFilters.area}`);
+                if (currentFilters.category !== 'all') parts.push(`Tipe: ${currentFilters.category}`);
+                if (currentFilters.status !== 'all') parts.push(`Status: ${currentFilters.status}`);
+                filterStatusText.textContent = `Menampilkan ${filtered.length} properti (${parts.join(' • ')})`;
+            } else {
+                filterStatusBar.classList.add('hidden');
+            }
+
+            if (filtered.length === 0) {
+                propertyGrid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            propertyGrid.innerHTML = filtered.map(prop => `
+                <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-56 overflow-hidden bg-navy-900">
+                            <img src="${prop.image}" 
+                                 onerror="this.src='https://placehold.co/800x500/0B172A/C5A059?text=${encodeURIComponent(prop.area)}'"
+                                 alt="${prop.title}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent"></div>
+                            <div class="absolute top-3.5 left-3.5 flex gap-2">
+                                <span class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider ${prop.status === 'Dijual' ? 'bg-gold-500 text-navy-950' : 'bg-navy-900 text-white border border-white/20'}">
+                                    ${prop.status}
+                                </span>
+                                <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-white/90 backdrop-blur-sm text-navy-900">
+                                    ${prop.category}
+                                </span>
+                            </div>
+                            <div class="absolute bottom-3 left-3.5 text-white text-xs font-medium flex items-center gap-1.5">
+                                <i class="fas fa-map-marker-alt text-gold-400"></i>
+                                <span>${prop.area}, Cikarang</span>
+                            </div>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="mb-2">
+                                <p class="font-serif text-xl font-bold text-navy-900">${prop.price}</p>
+                                <p class="text-xs text-gold-600 font-medium">${prop.priceNote || ''}</p>
+                            </div>
+                            <h3 class="font-bold text-base text-slate-800 line-clamp-2 mb-4 group-hover:text-gold-600 transition-colors">
+                                ${prop.title}
+                            </h3>
+                            <div class="grid grid-cols-3 gap-2 pt-4 border-t border-slate-100 text-xs text-slate-600">
+                                <div class="bg-slate-50 p-2 rounded-lg text-center">
+                                    <span class="block text-slate-400 text-[10px] uppercase">Luas Tanah</span>
+                                    <span class="font-bold text-navy-900">${prop.lt || '-'}</span>
+                                </div>
+                                <div class="bg-slate-50 p-2 rounded-lg text-center">
+                                    <span class="block text-slate-400 text-[10px] uppercase">Bangunan</span>
+                                    <span class="font-bold text-navy-900">${prop.lb || '-'}</span>
+                                </div>
+                                <div class="bg-slate-50 p-2 rounded-lg text-center">
+                                    <span class="block text-slate-400 text-[10px] uppercase">Ruang / KT</span>
+                                    <span class="font-bold text-navy-900">${prop.kt || '-'}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 flex gap-2.5">
+                        <button type="button" onclick="openPropertyModal(${prop.id})" 
+                                class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-navy-900 text-navy-900 hover:text-white font-semibold text-xs transition-colors">
+                            Detail Spesifikasi
+                        </button>
+                        <a href="https://wa.me/62818783073?text=${encodeURIComponent('Halo Bu Selly Senjaya, saya tertarik dengan properti: ' + prop.title + ' (' + prop.area + ') harga ' + prop.price)}" 
+                           target="_blank" rel="noopener noreferrer"
+                           class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                            <i class="fab fa-whatsapp text-sm"></i>
+                            <span>Tanya</span>
+                        </a>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function openPropertyModal(id) {
+            const prop = properties.find(p => p.id === id);
+            if (!prop) return;
+            const waLink = `https://wa.me/62818783073?text=${encodeURIComponent(`Halo Bu Selly Senjaya, saya ingin menjadwalkan survei / tanya detail properti:\n*${prop.title}*\nKawasan: ${prop.area}\nHarga: ${prop.price}`)}`;
+            modalContent.innerHTML = `
+                <div class="relative h-64 sm:h-80 bg-navy-900">
+                    <img src="${prop.image}" onerror="this.src='https://placehold.co/900x500/0B172A/C5A059?text=${encodeURIComponent(prop.title)}'" alt="${prop.title}" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-6 right-6">
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-md bg-gold-500 text-navy-950 text-xs font-bold uppercase">${prop.status}</span>
+                            <span class="px-3 py-1 rounded-md bg-white/20 backdrop-blur-md text-white text-xs font-semibold">${prop.category} • ${prop.area}</span>
+                        </div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">${prop.title}</h3>
+                    </div>
+                </div>
+                <div class="p-6 sm:p-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-slate-200 gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Harga Penawaran</span>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-navy-900">${prop.price}</p>
+                            <p class="text-xs text-gold-600 font-semibold mt-0.5">${prop.priceNote || ''}</p>
+                        </div>
+                        <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-600/20 transition-all">
+                            <i class="fab fa-whatsapp text-lg"></i><span>Hubungi Selly Senjaya</span>
+                        </a>
+                    </div>
+                    <h4 class="font-bold text-navy-900 text-xs uppercase tracking-wider mb-3">Spesifikasi Utama</h4>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><span class="block text-[11px] text-slate-500">Luas Tanah</span><span class="font-bold text-navy-900 text-sm">${prop.lt || '-'}</span></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><span class="block text-[11px] text-slate-500">Luas Bangunan</span><span class="font-bold text-navy-900 text-sm">${prop.lb || '-'}</span></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><span class="block text-[11px] text-slate-500">Kamar / Ruang</span><span class="font-bold text-navy-900 text-sm">${prop.kt || '-'}</span></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><span class="block text-[11px] text-slate-500">Kamar Mandi</span><span class="font-bold text-navy-900 text-sm">${prop.km || '-'}</span></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><span class="block text-[11px] text-slate-500">Legalitas</span><span class="font-bold text-navy-900 text-sm">${prop.certificate || '-'}</span></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><span class="block text-[11px] text-slate-500">Daya Listrik</span><span class="font-bold text-navy-900 text-sm">${prop.electricity || '-'}</span></div>
+                    </div>
+                    <h4 class="font-bold text-navy-900 text-xs uppercase tracking-wider mb-2">Deskripsi Properti</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">${prop.description || '-'}</p>
+                    <h4 class="font-bold text-navy-900 text-xs uppercase tracking-wider mb-3">Keunggulan Lokasi & Fasilitas</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${(prop.highlights || []).map(h => `<div class="flex items-center gap-2 text-sm text-slate-700"><i class="fas fa-check-circle text-gold-500"></i><span>${h}</span></div>`).join('')}
+                    </div>
+                </div>
+            `;
+            propertyModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePropertyModal() {
+            propertyModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('close-modal-btn').addEventListener('click', closePropertyModal);
+        document.getElementById('modal-backdrop').addEventListener('click', closePropertyModal);
+
+        // --- FUNGSI PANEL ADMIN ---
+        function openAdminPanel() {
+            renderAdminList();
+            adminModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAdminPanel() {
+            adminModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('admin-backdrop').addEventListener('click', closeAdminPanel);
+
+        function renderAdminList() {
+            document.getElementById('admin-count-badge').textContent = `${properties.length} Listing`;
+            const listEl = document.getElementById('admin-property-list');
+            if (properties.length === 0) {
+                listEl.innerHTML = `<p class="text-sm text-slate-500 italic p-4 bg-slate-50 rounded-xl border border-slate-200">Belum ada listing properti. Tambahkan melalui formulir di samping.</p>`;
+                return;
+            }
+            listEl.innerHTML = properties.map(prop => `
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-gold-500/60 transition-colors">
+                    <img src="${prop.image}" onerror="this.src='https://placehold.co/120x90/0B172A/C5A059?text=IMG'" class="w-20 h-16 object-cover rounded-lg shrink-0 bg-navy-900">
+                    <div class="flex-1 min-w-0">
+                        <p class="font-bold text-sm text-navy-900 truncate">${prop.title}</p>
+                        <p class="text-xs text-slate-500">${prop.area} • ${prop.category} • <span class="font-semibold text-gold-600">${prop.status}</span></p>
+                        <p class="text-xs font-bold text-navy-900 mt-0.5">${prop.price}</p>
+                    </div>
+                    <div class="flex gap-1.5 shrink-0">
+                        <button type="button" onclick="editProperty(${prop.id})" title="Edit" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-navy-900 text-navy-900 hover:text-white flex items-center justify-center text-xs transition-colors">
+                            <i class="fas fa-pen"></i>
+                        </button>
+                        <button type="button" onclick="deleteProperty(${prop.id})" title="Hapus" class="w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white flex items-center justify-center text-xs transition-colors">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function resetAdminForm() {
+            document.getElementById('admin-property-form').reset();
+            document.getElementById('edit-prop-id').value = '';
+            document.getElementById('admin-form-title').textContent = 'Tambah Properti Baru';
+            document.getElementById('admin-submit-btn').textContent = 'Simpan Listing';
+        }
+
+        function editProperty(id) {
+            const prop = properties.find(p => p.id === id);
+            if (!prop) return;
+            document.getElementById('edit-prop-id').value = prop.id;
+            document.getElementById('edit-title').value = prop.title;
+            document.getElementById('edit-area').value = prop.area;
+            document.getElementById('edit-category').value = prop.category;
+            document.getElementById('edit-status').value = prop.status;
+            document.getElementById('edit-price').value = prop.price;
+            document.getElementById('edit-price-note').value = prop.priceNote || '';
+            document.getElementById('edit-lt').value = prop.lt || '';
+            document.getElementById('edit-lb').value = prop.lb || '';
+            document.getElementById('edit-kt').value = prop.kt || '';
+            document.getElementById('edit-km').value = prop.km || '';
+            document.getElementById('edit-certificate').value = prop.certificate || '';
+            document.getElementById('edit-electricity').value = prop.electricity || '';
+            document.getElementById('edit-image').value = prop.image || '';
+            document.getElementById('edit-description').value = prop.description || '';
+            document.getElementById('edit-highlights').value = (prop.highlights || []).join(', ');
+            document.getElementById('admin-form-title').textContent = 'Edit Properti';
+            document.getElementById('admin-submit-btn').textContent = 'Perbarui Listing';
+        }
+
+        function deleteProperty(id) {
+            if (!confirm('Yakin ingin menghapus listing properti ini?')) return;
+            properties = properties.filter(p => p.id !== id);
+            saveProperties();
+            renderProperties();
+            renderAdminList();
+            showToast('Properti berhasil dihapus');
+        }
+
+        document.getElementById('edit-image-file').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                document.getElementById('edit-image').value = ev.target.result;
+                showToast('Gambar berhasil dimuat ke formulir');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById('admin-property-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const existingId = document.getElementById('edit-prop-id').value;
+            const highlightsRaw = document.getElementById('edit-highlights').value;
+            const propData = {
+                id: existingId ? Number(existingId) : Date.now(),
+                title: document.getElementById('edit-title').value.trim(),
+                area: document.getElementById('edit-area').value,
+                category: document.getElementById('edit-category').value,
+                status: document.getElementById('edit-status').value,
+                price: document.getElementById('edit-price').value.trim(),
+                priceNote: document.getElementById('edit-price-note').value.trim(),
+                lt: document.getElementById('edit-lt').value.trim() || '-',
+                lb: document.getElementById('edit-lb').value.trim() || '-',
+                kt: document.getElementById('edit-kt').value.trim() || '-',
+                km: document.getElementById('edit-km').value.trim() || '-',
+                certificate: document.getElementById('edit-certificate').value.trim() || '-',
+                electricity: document.getElementById('edit-electricity').value.trim() || '-',
+                image: document.getElementById('edit-image').value.trim() || 'https://placehold.co/800x500/0B172A/C5A059?text=Nextlevel+Properti',
+                description: document.getElementById('edit-description').value.trim(),
+                highlights: highlightsRaw ? highlightsRaw.split(',').map(s => s.trim()).filter(Boolean) : []
+            };
+
+            if (existingId) {
+                const idx = properties.findIndex(p => p.id === Number(existingId));
+                if (idx !== -1) properties[idx] = propData;
+                showToast('Listing properti berhasil diperbarui');
+            } else {
+                properties.unshift(propData);
+                showToast('Listing properti baru berhasil ditambahkan');
+            }
+
+            saveProperties();
+            renderProperties();
+            renderAdminList();
+            resetAdminForm();
+        });
+
+        function exportDataJSON() {
+            const blob = new Blob([JSON.stringify(properties, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'backup_nextlevel_properti.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('File backup JSON berhasil diunduh');
+        }
+
+        document.getElementById('import-json-input').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    if (Array.isArray(parsed)) {
+                        properties = parsed;
+                        saveProperties();
+                        renderProperties();
+                        renderAdminList();
+                        showToast(`Berhasil import ${parsed.length} listing properti`);
+                    } else {
+                        showToast('Format file JSON tidak valid');
+                    }
+                } catch (err) {
+                    showToast('Gagal membaca file JSON');
+                }
+            };
+            reader.readAsText(file);
+        });
+
+        function resetDefaultData() {
+            if (!confirm('Kembalikan katalog ke data contoh awal? Perubahan yang belum di-export akan hilang.')) return;
+            properties = [...defaultProperties];
+            localStorage.removeItem(STORAGE_KEY_PROPS);
+            renderProperties();
+            renderAdminList();
+            resetAdminForm();
+            showToast('Katalog dikembalikan ke data bawaan');
+        }
+
+        // --- EVENT FILTER & FORM ---
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!propertyModal.classList.contains('hidden')) closePropertyModal();
+                if (!adminModal.classList.contains('hidden')) closeAdminPanel();
+            }
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-navy-900', 'text-white', 'shadow-md');
+                    b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                });
+                btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                btn.classList.add('bg-navy-900', 'text-white', 'shadow-md');
+                currentFilters.category = btn.getAttribute('data-filter');
+                document.getElementById('search-category').value = currentFilters.category;
+                renderProperties();
+            });
+        });
+
+        document.getElementById('quick-search-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            currentFilters.area = document.getElementById('search-location').value;
+            currentFilters.category = document.getElementById('search-category').value;
+            currentFilters.status = document.getElementById('search-status').value;
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                const isMatch = b.getAttribute('data-filter') === currentFilters.category;
+                b.classList.toggle('bg-navy-900', isMatch);
+                b.classList.toggle('text-white', isMatch);
+                b.classList.toggle('shadow-md', isMatch);
+                b.classList.toggle('bg-white', !isMatch);
+                b.classList.toggle('text-slate-700', !isMatch);
+                b.classList.toggle('border', !isMatch);
+                b.classList.toggle('border-slate-200', !isMatch);
+            });
+            renderProperties();
+            document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+            showToast('Menampilkan hasil pencarian properti');
+        });
+
+        function resetAllFilters() {
+            currentFilters = { category: 'all', area: 'all', status: 'all' };
+            document.getElementById('search-location').value = 'all';
+            document.getElementById('search-category').value = 'all';
+            document.getElementById('search-status').value = 'all';
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                const isAll = b.getAttribute('data-filter') === 'all';
+                b.classList.toggle('bg-navy-900', isAll);
+                b.classList.toggle('text-white', isAll);
+                b.classList.toggle('shadow-md', isAll);
+                b.classList.toggle('bg-white', !isAll);
+                b.classList.toggle('text-slate-700', !isAll);
+                b.classList.toggle('border', !isAll);
+                b.classList.toggle('border-slate-200', !isAll);
+            });
+            renderProperties();
+        }
+
+        document.getElementById('reset-filter-btn').addEventListener('click', resetAllFilters);
+
+        function quickFilterArea(areaName) {
+            resetAllFilters();
+            currentFilters.area = areaName;
+            document.getElementById('search-location').value = areaName;
+            renderProperties();
+        }
+
+        document.getElementById('consign-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('owner-name').value.trim();
+            const phone = document.getElementById('owner-phone').value.trim();
+            const action = document.getElementById('prop-action').value;
+            const type = document.getElementById('prop-type').value;
+            const area = document.getElementById('prop-area').value;
+            const price = document.getElementById('prop-price').value.trim() || 'Belum ditentukan';
+            const cert = document.getElementById('prop-cert').value;
+            const notes = document.getElementById('prop-notes').value.trim() || '-';
+            const message = `Halo Bu *Selly Senjaya* (Principal Nextlevel Properti Cikarang),\n\nSaya ingin mengajukan *${action}* properti dengan detail berikut:\n• *Nama Pemilik:* ${name}\n• *No. WA:* ${phone}\n• *Tipe Properti:* ${type}\n• *Kawasan:* ${area}\n• *Estimasi Harga:* ${price}\n• *Sertifikat:* ${cert}\n• *Keterangan:* ${notes}\n\nMohon tindak lanjutnya. Terima kasih.`;
+            showToast('Mengarahkan ke WhatsApp Principal Selly Senjaya...');
+            setTimeout(() => window.open(`https://wa.me/62818783073?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer'), 600);
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        // Simpan Foto Principal secara permanen di browser (localStorage)
+        const uploadPhotoInput = document.getElementById('upload-principal-photo');
+        const principalPhotoImg = document.getElementById('principal-photo-img');
+        const savedPhoto = localStorage.getItem(STORAGE_KEY_PHOTO);
+        if (savedPhoto && principalPhotoImg) {
+            principalPhotoImg.src = savedPhoto;
+        }
+        if (uploadPhotoInput && principalPhotoImg) {
+            uploadPhotoInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        principalPhotoImg.src = event.target.result;
+                        try {
+                            localStorage.setItem(STORAGE_KEY_PHOTO, event.target.result);
+                            showToast('Foto Principal berhasil diperbarui & disimpan permanen');
+                        } catch (err) {
+                            showToast('Foto diperbarui (ukuran file terlalu besar untuk disimpan otomatis)');
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        renderProperties();
+    </script>
+</body>
+</html>
